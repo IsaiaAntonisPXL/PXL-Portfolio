@@ -52,4 +52,33 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.section').forEach(section => {
         observer.observe(section);
     });
+
+    // Modal Logic
+    const modal = document.getElementById('terminal-modal');
+    const modalImg = document.getElementById('modal-img');
+    const closeBtns = document.querySelectorAll('.modal-close');
+
+    document.querySelectorAll('.clickable').forEach(item => {
+        item.addEventListener('click', () => {
+            const fullImgPath = item.getAttribute('data-full');
+            modalImg.src = fullImgPath;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scroll
+        });
+    });
+
+    closeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Re-enable scroll
+        });
+    });
+
+    // Close modal on background click
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+    });
 });
